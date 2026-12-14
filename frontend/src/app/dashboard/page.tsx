@@ -6,6 +6,7 @@ import {
   Layers,
   MessageSquare,
   Plus,
+  Sparkles,
 } from 'lucide-react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -61,11 +62,16 @@ export default function DashboardPage() {
 
   return (
     <AppShell>
-      <div className="mx-auto max-w-6xl space-y-6">
-        <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="mx-auto max-w-6xl space-y-6 pb-8">
+        {/* Header */}
+        <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200/80 bg-white/90 p-5 shadow-xs dark:border-slate-800/90 dark:bg-[#0F162C]/90">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
-              Welcome back, {user?.name}
+            <div className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 dark:text-indigo-400">
+              <Sparkles className="h-3.5 w-3.5" />
+              Workspace Overview
+            </div>
+            <h1 className="mt-1 text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
+              Welcome back, {user?.name || 'there'}
             </h1>
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
               Upload PDFs, manage document versions, and ask citation-backed questions.
@@ -73,61 +79,62 @@ export default function DashboardPage() {
           </div>
           <button
             onClick={handleStartChat}
-            className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-700"
+            className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm shadow-indigo-600/25 transition hover:-translate-y-0.5 hover:bg-indigo-500"
           >
             <Plus className="h-4 w-4" /> New Chat
           </button>
         </div>
 
         {error && (
-          <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/70 dark:bg-rose-950/50 dark:text-rose-300">
+          <div className="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700 dark:border-rose-900/70 dark:bg-rose-950/50 dark:text-rose-300">
             {error}
           </div>
         )}
 
+        {/* Stats Row */}
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-indigo-300/80 dark:border-slate-800/90 dark:bg-[#0F162C]/90 dark:hover:border-indigo-500/40">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-500/15 dark:bg-indigo-500/10 dark:text-indigo-400 dark:ring-indigo-400/20">
                 <FileText className="h-5 w-5" />
               </div>
               <div>
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Active Documents
                 </p>
-                <p className="text-2xl font-bold text-slate-900 dark:text-white">
+                <p className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                   {readyDocs.length}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-emerald-300/80 dark:border-slate-800/90 dark:bg-[#0F162C]/90 dark:hover:border-emerald-500/40">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-emerald-600 ring-1 ring-emerald-500/15 dark:bg-emerald-500/10 dark:text-emerald-400 dark:ring-emerald-400/20">
                 <Layers className="h-5 w-5" />
               </div>
               <div>
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Indexed Vector Chunks
                 </p>
-                <p className="text-2xl font-bold text-slate-900 dark:text-white">
+                <p className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                   {totalChunks}
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
-            <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition duration-200 hover:-translate-y-0.5 hover:border-amber-300/80 dark:border-slate-800/90 dark:bg-[#0F162C]/90 dark:hover:border-amber-500/40">
+            <div className="flex items-center gap-3.5">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-500/15 dark:bg-amber-500/10 dark:text-amber-400 dark:ring-amber-400/20">
                 <MessageSquare className="h-5 w-5" />
               </div>
               <div>
                 <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
                   Chat Conversations
                 </p>
-                <p className="text-2xl font-bold text-slate-900 dark:text-white">
+                <p className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
                   {sessions.length}
                 </p>
               </div>
@@ -135,17 +142,18 @@ export default function DashboardPage() {
           </div>
         </div>
 
+        {/* Upload + Recent Documents */}
         <div className="grid gap-6 lg:grid-cols-2">
           <UploadDropzone onSuccess={() => loadData()} compact />
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
+          <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-colors dark:border-slate-800/90 dark:bg-[#0F162C]/90">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
                 Recent Documents
               </h2>
               <Link
                 href="/dashboard/documents"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 transition hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
               >
                 Manage all <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -156,7 +164,7 @@ export default function DashboardPage() {
                 Loading documents...
               </p>
             ) : documents.length === 0 ? (
-              <div className="mt-6 rounded-lg border border-dashed border-slate-200 p-6 text-center dark:border-slate-800 dark:bg-slate-950/50">
+              <div className="mt-6 rounded-xl border border-dashed border-slate-200 p-6 text-center dark:border-slate-800 dark:bg-slate-950/50">
                 <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
                   No documents uploaded yet
                 </p>
@@ -165,9 +173,12 @@ export default function DashboardPage() {
                 </p>
               </div>
             ) : (
-              <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
+              <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800/80">
                 {documents.slice(0, 5).map((doc) => (
-                  <li key={doc._id} className="flex items-center justify-between py-2.5">
+                  <li
+                    key={doc._id}
+                    className="flex items-center justify-between rounded-lg px-2 py-2.5 transition hover:bg-slate-50 dark:hover:bg-slate-800/40"
+                  >
                     <div className="min-w-0 pr-3">
                       <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
                         {doc.title}
@@ -199,14 +210,15 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
+        {/* Recent Chat Sessions */}
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-colors dark:border-slate-800/90 dark:bg-[#0F162C]/90">
           <div className="flex items-center justify-between">
             <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
               Recent Chat Sessions
             </h2>
             <Link
               href="/dashboard/chat"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 transition hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
             >
               Open Chat <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -216,12 +228,12 @@ export default function DashboardPage() {
               No conversations yet. Click &ldquo;New Chat&rdquo; to ask questions about your PDFs.
             </p>
           ) : (
-            <div className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-3 grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
               {sessions.slice(0, 6).map((s) => (
                 <Link
                   key={s._id}
                   href={`/dashboard/chat?session=${s._id}`}
-                  className="rounded-lg border border-slate-200 p-3 transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-slate-800 dark:bg-slate-950/50 dark:hover:border-indigo-700 dark:hover:bg-slate-800/70"
+                  className="rounded-xl border border-slate-200/90 p-3.5 transition duration-150 hover:-translate-y-0.5 hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-slate-800 dark:bg-slate-950/50 dark:hover:border-indigo-500/50 dark:hover:bg-slate-800/70"
                 >
                   <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
                     {s.title}

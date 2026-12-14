@@ -7,6 +7,7 @@ import {
   Lock,
   ShieldAlert,
   ShieldCheck,
+  Sparkles,
   Table2,
   Trash2,
 } from 'lucide-react';
@@ -50,23 +51,37 @@ export default function LandingPage() {
   const { user, loading } = useAuth();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
-      <header className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
+    <div className="relative min-h-screen overflow-hidden bg-slate-50 text-slate-900 transition-colors dark:bg-[#070B19] dark:text-slate-100">
+      {/* Subtle ambient background glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-40 -z-10 flex justify-center overflow-hidden blur-3xl"
+      >
+        <div className="h-[340px] w-[760px] rounded-full bg-gradient-to-tr from-indigo-500/20 via-violet-500/15 to-cyan-400/15 dark:from-indigo-500/25 dark:via-purple-500/15 dark:to-sky-400/10" />
+      </div>
+
+      {/* Sticky Glass Navbar */}
+      <header className="sticky top-0 z-30 border-b border-slate-200/80 bg-white/80 backdrop-blur-md dark:border-slate-800/80 dark:bg-[#0B1022]/80">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-          <div className="flex items-center gap-2.5">
-            <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
+          <Link href="/" className="flex items-center gap-2.5">
+            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-sm shadow-indigo-500/30">
               <ShieldCheck className="h-5 w-5" />
             </div>
-            <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
-              ViralLens Docs
-            </span>
-          </div>
+            <div className="flex flex-col">
+              <span className="text-base font-bold leading-none tracking-tight text-slate-900 dark:text-white">
+                ViralLens Docs
+              </span>
+              <span className="mt-0.5 text-[11px] font-medium text-slate-500 dark:text-slate-400">
+                Grounded RAG Workspace
+              </span>
+            </div>
+          </Link>
 
           <div className="flex items-center gap-3">
             {!loading && user ? (
               <Link
                 href="/dashboard"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-indigo-600/25 transition hover:bg-indigo-500"
               >
                 Open Workspace <ArrowRight className="h-4 w-4" />
               </Link>
@@ -74,13 +89,13 @@ export default function LandingPage() {
               <>
                 <Link
                   href="/login"
-                  className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
+                  className="rounded-xl px-3.5 py-2 text-sm font-medium text-slate-700 transition hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800/80"
                 >
                   Log in
                 </Link>
                 <Link
                   href="/signup"
-                  className="inline-flex items-center gap-1.5 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white shadow-sm shadow-indigo-600/25 transition hover:bg-indigo-500"
                 >
                   Get Started <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -91,48 +106,57 @@ export default function LandingPage() {
       </header>
 
       <main>
-        <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
+        {/* Hero Section */}
+        <section className="mx-auto max-w-6xl px-4 pb-20 pt-16 sm:px-6 lg:pt-24">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-800/70 dark:bg-indigo-950/60 dark:text-indigo-300">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200/80 bg-indigo-50/90 px-3.5 py-1.5 text-xs font-semibold text-indigo-700 shadow-xs dark:border-indigo-500/30 dark:bg-indigo-500/10 dark:text-indigo-300">
+              <Sparkles className="h-3.5 w-3.5" />
               Retrieval-Augmented Generation from Scratch
             </span>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
-              Chat with your PDFs without guessing where answers came from.
+
+            <h1 className="mt-6 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl lg:text-6xl">
+              Chat with your PDFs{' '}
+              <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-600 bg-clip-text text-transparent dark:from-indigo-400 dark:via-violet-400 dark:to-cyan-400">
+                with verified citations.
+              </span>
             </h1>
-            <p className="mt-5 text-lg text-slate-600 dark:text-slate-400">
+
+            <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-slate-600 dark:text-slate-300 sm:text-lg">
               Upload contracts, policies, manuals, and table-heavy reports. Ask questions in plain
               English and get grounded answers with page-level citations, strict privacy isolation,
               and automatic version control.
             </p>
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
               <Link
                 href={user ? '/dashboard' : '/signup'}
-                className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700"
+                className="inline-flex items-center gap-2 rounded-xl bg-indigo-600 px-6 py-3.5 text-sm font-semibold text-white shadow-md shadow-indigo-600/25 transition hover:-translate-y-0.5 hover:bg-indigo-500"
               >
                 {user ? 'Go to Dashboard' : 'Create Free Account'}
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3.5 text-sm font-semibold text-slate-700 shadow-xs transition hover:-translate-y-0.5 hover:bg-slate-50 dark:border-slate-700/80 dark:bg-slate-900/80 dark:text-slate-200 dark:hover:border-slate-600 dark:hover:bg-slate-800/80"
               >
                 Sign In to Existing Workspace
               </Link>
             </div>
           </div>
 
-          <div className="mt-16 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Features Grid */}
+          <div className="mt-20 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {FEATURES.map((f) => {
               const Icon = f.icon;
               return (
                 <div
                   key={f.title}
-                  className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+                  className="group rounded-2xl border border-slate-200/90 bg-white/90 p-6 shadow-xs transition duration-200 hover:-translate-y-1 hover:border-indigo-300 hover:shadow-md dark:border-slate-800/90 dark:bg-[#0F162C]/90 dark:hover:border-indigo-500/40"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400">
+                  <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-indigo-50 text-indigo-600 ring-1 ring-indigo-500/15 transition group-hover:bg-indigo-600 group-hover:text-white dark:bg-indigo-500/10 dark:text-indigo-400 dark:ring-indigo-400/20">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h2 className="mt-4 text-base font-semibold text-slate-900 dark:text-white">
+                  <h2 className="mt-5 text-base font-bold text-slate-900 dark:text-white">
                     {f.title}
                   </h2>
                   <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
