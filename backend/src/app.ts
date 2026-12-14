@@ -21,6 +21,15 @@ export function createApp() {
   app.use(express.json({ limit: '1mb' }));
   app.use(express.urlencoded({ extended: true }));
 
+  app.get('/', (_req, res) => {
+    res.json({
+      service: 'ViralLens Docs API',
+      status: 'ok',
+      health: '/api/health',
+      endpoints: ['/api/health', '/api/auth', '/api/documents', '/api/chat'],
+    });
+  });
+
   app.use('/api/health', healthRoutes);
   app.use('/api/auth', authRoutes);
   app.use('/api/documents', documentRoutes);

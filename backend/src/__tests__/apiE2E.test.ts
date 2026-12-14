@@ -444,4 +444,11 @@ describe('ViralLens End-to-End API & RAG Verification', () => {
     expect(firstAssistantMsg.citations[0].documentDeleted).toBe(true);
     expect(firstAssistantMsg.citations[0].snippet).toBe('[Source removed — document deleted]');
   });
+
+  it('returns service info on GET /', async () => {
+    const res = await request(app).get('/');
+    expect(res.status).toBe(200);
+    expect(res.body.status).toBe('ok');
+    expect(res.body.health).toBe('/api/health');
+  });
 });

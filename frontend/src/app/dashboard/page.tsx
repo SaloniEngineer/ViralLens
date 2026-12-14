@@ -64,10 +64,10 @@ export default function DashboardPage() {
       <div className="mx-auto max-w-6xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold tracking-tight text-slate-900">
+            <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">
               Welcome back, {user?.name}
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
               Upload PDFs, manage document versions, and ask citation-backed questions.
             </p>
           </div>
@@ -80,44 +80,56 @@ export default function DashboardPage() {
         </div>
 
         {error && (
-          <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700">
+          <div className="rounded-lg border border-rose-200 bg-rose-50 px-4 py-3 text-sm text-rose-700 dark:border-rose-900/70 dark:bg-rose-950/50 dark:text-rose-300">
             {error}
           </div>
         )}
 
         <div className="grid gap-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400">
                 <FileText className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">Active Documents</p>
-                <p className="text-2xl font-bold text-slate-900">{readyDocs.length}</p>
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  Active Documents
+                </p>
+                <p className="text-2xl font-bold text-slate-900 dark:text-white">
+                  {readyDocs.length}
+                </p>
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400">
                 <Layers className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">Indexed Vector Chunks</p>
-                <p className="text-2xl font-bold text-slate-900">{totalChunks}</p>
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  Indexed Vector Chunks
+                </p>
+                <p className="text-2xl font-bold text-slate-900 dark:text-white">
+                  {totalChunks}
+                </p>
               </div>
             </div>
           </div>
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center gap-3">
-              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-600">
+              <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400">
                 <MessageSquare className="h-5 w-5" />
               </div>
               <div>
-                <p className="text-xs font-medium text-slate-500">Chat Conversations</p>
-                <p className="text-2xl font-bold text-slate-900">{sessions.length}</p>
+                <p className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                  Chat Conversations
+                </p>
+                <p className="text-2xl font-bold text-slate-900 dark:text-white">
+                  {sessions.length}
+                </p>
               </div>
             </div>
           </div>
@@ -126,34 +138,44 @@ export default function DashboardPage() {
         <div className="grid gap-6 lg:grid-cols-2">
           <UploadDropzone onSuccess={() => loadData()} compact />
 
-          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
             <div className="flex items-center justify-between">
-              <h2 className="text-sm font-semibold text-slate-900">Recent Documents</h2>
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+                Recent Documents
+              </h2>
               <Link
                 href="/dashboard/documents"
-                className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
               >
                 Manage all <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
 
             {loading ? (
-              <p className="mt-4 text-sm text-slate-500">Loading documents...</p>
+              <p className="mt-4 text-sm text-slate-500 dark:text-slate-400">
+                Loading documents...
+              </p>
             ) : documents.length === 0 ? (
-              <div className="mt-6 rounded-lg border border-dashed border-slate-200 p-6 text-center">
-                <p className="text-sm font-medium text-slate-700">No documents uploaded yet</p>
-                <p className="mt-1 text-xs text-slate-500">
+              <div className="mt-6 rounded-lg border border-dashed border-slate-200 p-6 text-center dark:border-slate-800 dark:bg-slate-950/50">
+                <p className="text-sm font-medium text-slate-700 dark:text-slate-200">
+                  No documents uploaded yet
+                </p>
+                <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                   Upload your first PDF on the left to index pages and tables.
                 </p>
               </div>
             ) : (
-              <ul className="mt-3 divide-y divide-slate-100">
+              <ul className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
                 {documents.slice(0, 5).map((doc) => (
                   <li key={doc._id} className="flex items-center justify-between py-2.5">
                     <div className="min-w-0 pr-3">
-                      <p className="truncate text-sm font-medium text-slate-900">{doc.title}</p>
-                      <p className="text-xs text-slate-500">
-                        {doc.activeVersionNumber ? `Active v${doc.activeVersionNumber}` : 'No active version'}
+                      <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
+                        {doc.title}
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                        {doc.activeVersionNumber
+                          ? `Active v${doc.activeVersionNumber}`
+                          : 'No active version'}
                         {doc.activeVersion
                           ? ` · ${doc.activeVersion.pageCount} pages · ${doc.activeVersion.chunkCount} chunks`
                           : ''}
@@ -162,10 +184,10 @@ export default function DashboardPage() {
                     <span
                       className={`shrink-0 rounded-full px-2.5 py-0.5 text-xs font-medium ${
                         doc.status === 'ready'
-                          ? 'bg-emerald-50 text-emerald-700'
+                          ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
                           : doc.status === 'processing'
-                          ? 'bg-amber-50 text-amber-700'
-                          : 'bg-rose-50 text-rose-700'
+                          ? 'bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
+                          : 'bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300'
                       }`}
                     >
                       {doc.status}
@@ -177,18 +199,20 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
           <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-900">Recent Chat Sessions</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-white">
+              Recent Chat Sessions
+            </h2>
             <Link
               href="/dashboard/chat"
-              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700"
+              className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-700 dark:text-indigo-400 dark:hover:text-indigo-300"
             >
               Open Chat <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           </div>
           {sessions.length === 0 ? (
-            <p className="mt-3 text-sm text-slate-500">
+            <p className="mt-3 text-sm text-slate-500 dark:text-slate-400">
               No conversations yet. Click &ldquo;New Chat&rdquo; to ask questions about your PDFs.
             </p>
           ) : (
@@ -197,10 +221,12 @@ export default function DashboardPage() {
                 <Link
                   key={s._id}
                   href={`/dashboard/chat?session=${s._id}`}
-                  className="rounded-lg border border-slate-200 p-3 hover:border-indigo-300 hover:bg-indigo-50/40"
+                  className="rounded-lg border border-slate-200 p-3 transition-colors hover:border-indigo-300 hover:bg-indigo-50/40 dark:border-slate-800 dark:bg-slate-950/50 dark:hover:border-indigo-700 dark:hover:bg-slate-800/70"
                 >
-                  <p className="truncate text-sm font-medium text-slate-900">{s.title}</p>
-                  <p className="mt-1 text-xs text-slate-500">
+                  <p className="truncate text-sm font-medium text-slate-900 dark:text-slate-100">
+                    {s.title}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
                     Updated {new Date(s.updatedAt).toLocaleDateString()}
                   </p>
                 </Link>

@@ -50,14 +50,16 @@ export default function LandingPage() {
   const { user, loading } = useAuth();
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900">
-      <header className="border-b border-slate-200 bg-white">
+    <div className="min-h-screen bg-slate-50 text-slate-900 transition-colors dark:bg-slate-950 dark:text-slate-100">
+      <header className="border-b border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-indigo-600 text-white">
               <ShieldCheck className="h-5 w-5" />
             </div>
-            <span className="text-base font-bold tracking-tight">ViralLens Docs</span>
+            <span className="text-base font-bold tracking-tight text-slate-900 dark:text-white">
+              ViralLens Docs
+            </span>
           </div>
 
           <div className="flex items-center gap-3">
@@ -72,7 +74,7 @@ export default function LandingPage() {
               <>
                 <Link
                   href="/login"
-                  className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100"
+                  className="rounded-lg px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800"
                 >
                   Log in
                 </Link>
@@ -91,13 +93,13 @@ export default function LandingPage() {
       <main>
         <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:py-24">
           <div className="mx-auto max-w-3xl text-center">
-            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700">
+            <span className="inline-flex items-center gap-1.5 rounded-full border border-indigo-200 bg-indigo-50 px-3 py-1 text-xs font-semibold text-indigo-700 dark:border-indigo-800/70 dark:bg-indigo-950/60 dark:text-indigo-300">
               Retrieval-Augmented Generation from Scratch
             </span>
-            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-extrabold tracking-tight text-slate-900 dark:text-white sm:text-5xl">
               Chat with your PDFs without guessing where answers came from.
             </h1>
-            <p className="mt-5 text-lg text-slate-600">
+            <p className="mt-5 text-lg text-slate-600 dark:text-slate-400">
               Upload contracts, policies, manuals, and table-heavy reports. Ask questions in plain
               English and get grounded answers with page-level citations, strict privacy isolation,
               and automatic version control.
@@ -112,7 +114,7 @@ export default function LandingPage() {
               </Link>
               <Link
                 href="/login"
-                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-6 py-3 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
               >
                 Sign In to Existing Workspace
               </Link>
@@ -125,13 +127,17 @@ export default function LandingPage() {
               return (
                 <div
                   key={f.title}
-                  className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm"
+                  className="rounded-xl border border-slate-200 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900"
                 >
-                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400">
                     <Icon className="h-5 w-5" />
                   </div>
-                  <h2 className="mt-4 text-base font-semibold text-slate-900">{f.title}</h2>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{f.desc}</p>
+                  <h2 className="mt-4 text-base font-semibold text-slate-900 dark:text-white">
+                    {f.title}
+                  </h2>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+                    {f.desc}
+                  </p>
                 </div>
               );
             })}
