@@ -235,9 +235,9 @@ function ChatWorkspaceInner() {
                   No chats yet. Ask a question to start.
                 </p>
               ) : (
-                sessions.map((s) => (
+                sessions.map((s, idx) => (
                   <div
-                    key={s._id}
+                    key={`${s._id}-${idx}`}
                     onClick={() => setActiveSessionId(s._id)}
                     className={`group flex cursor-pointer items-center justify-between rounded-lg px-3 py-2 text-xs ${
                       activeSessionId === s._id
@@ -278,9 +278,9 @@ function ChatWorkspaceInner() {
               </Link>
             ) : (
               <div className="mt-2 max-h-36 space-y-1.5 overflow-y-auto">
-                {documents.map((d) => (
+                {documents.map((d, idx) => (
                   <label
-                    key={d._id}
+                    key={`${d._id}-${idx}`}
                     className="flex cursor-pointer items-center gap-2 text-xs text-slate-700"
                   >
                     <input
@@ -330,9 +330,9 @@ function ChatWorkspaceInner() {
                 </p>
               </div>
             ) : (
-              messages.map((msg) => (
+              messages.map((msg, index) => (
                 <div
-                  key={msg._id}
+                  key={`${msg._id}-${index}`}
                   className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <div
